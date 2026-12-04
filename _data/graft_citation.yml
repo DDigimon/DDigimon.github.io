@@ -1,0 +1,11 @@
+openreview: https://openreview.net/forum?id=Mcf0mXuis4
+bibtex: |
+  @misc{dai2026graft,
+    author = {Dai, Xinnan and Gao, Bryan and Luo, Cheng and Zhang, Yifan
+              and Zhou, Xiaohuan and Yu, Yifeng and Zeng, Shenglai and Guo, Kai
+              and Tang, Jiliang and Feng, Weiguo and Liu, Fengze},
+    title  = {{GRAFT}: Growing Missing Knowledge through Topology-Guided Data Selection},
+    year   = {2026},
+    month  = {December},
+    url    = {https://ddigimon.github.io/posts/2026/12/graft/}
+  }

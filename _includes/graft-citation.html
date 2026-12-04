@@ -1,0 +1,8 @@
+<p>
+  <a href="{{ site.data.graft_citation.openreview }}">OpenReview</a>
+  <span aria-hidden="true"> · </span>
+  <a href="{{ '/posts/2026/12/graft/graft.bib' | relative_url }}" download>
+    {% if page.lang == 'zh-CN' %}下载 BibTeX{% else %}Download BibTeX{% endif %}
+  </a>
+</p>
+<pre><code class="language-bibtex">{{ site.data.graft_citation.bibtex | escape }}</code></pre>
