@@ -1,5 +1,15 @@
 .page__content .graft-language { text-decoration: none; }
 
+.graft-bibtex {
+  width: fit-content;
+  max-width: 100%;
+  margin-block: .5rem 1.25rem;
+  font-size: .8rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .page__content .graft-figure {
   display: block;
   margin: 1.75rem 0;
