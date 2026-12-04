@@ -13,7 +13,7 @@ translation_url: /posts/2026/12/graft/
 ## 前言
 {: #motivation }
 
-目前市面上有不少llm的解释性方法，主要流程基本都是算logits在各个神经元上的作用。其中一种比较主流的方法是SAE (sparse auto encode) 方法（[1](https://proceedings.iclr.cc/paper_files/paper/2024/hash/1fa1ab11f4bd5f94b2ec20e794dbfa3b-Abstract-Conference.html)），这个方法后续经过改进，成为transcoder（[2](https://arxiv.org/abs/2406.11944)），然后被利用于查找llm内部推理回路的方法（attribution graph，anthropic 2025年blog，[3](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)、[4](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)）。这个方法给了我们一个启示，llm的mlp up projection拥有很强的信息存储能力，因为SAE主要就是在这一层上做的自回归。另一个发现是这个llm具有从左往右的信息聚合功能，因此在后排token对应的mlp projection的位置上应该是包含了当前序列的前段信息。但是这种解释性方法有一个极大的问题就是需要有额外的大量数据来train额外的SAE模块或者用额外数据来计算logit对当前mlp信息的扰动，因此，我们思考的点是，如果我们认为mlp projection module存储了足量的知识，那么我们是否可以用知识的视角来补全llm的信息。基于这个想法，我们探索了llm内部隐空间的形式和知识定义，以及利用知识的数据筛选方法，之后也探索了一些图像上是否存在相似的token理解。
+目前市面上有不少llm的解释性方法，主要流程基本都是算logits在各个神经元上的作用。其中一种比较主流的方法是SAE (sparse auto encode) 方法（[1](https://proceedings.iclr.cc/paper_files/paper/2024/hash/1fa1ab11f4bd5f94b2ec20e794dbfa3b-Abstract-Conference.html)），这个方法后续经过改进，成为transcoder（[2](https://arxiv.org/abs/2406.11944)），然后被利用于查找llm内部推理回路的方法（[3](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)、[4](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)）。这个方法给了我们一个启示，llm的mlp up projection拥有很强的信息存储能力，因为SAE主要就是在这一层上做的自回归。另一个发现是这个llm具有从左往右的信息聚合功能，因此在后排token对应的mlp projection的位置上应该是包含了当前序列的前段信息。但是这种解释性方法有一个极大的问题就是需要有额外的大量数据来train额外的SAE模块或者用额外数据来计算logit对当前mlp信息的扰动，因此，我们思考的点是，如果我们认为mlp projection module存储了足量的知识，那么我们是否可以用知识的视角来补全llm的信息。基于这个想法，我们探索了llm内部隐空间的形式和知识定义，以及利用知识的数据筛选方法，之后也探索了一些图像上是否存在相似的token理解。
 
 ## LLM基于隐空间的理解
 {: #latent-knowledge }
@@ -28,7 +28,7 @@ translation_url: /posts/2026/12/graft/
 
 #### 节点是什么
 
-节点可以是一个实体的语义，不过在之前的llm circuit分析研究中，会发现随着llm层数的叠加，语义会逐渐向后面的token聚集，也就是说，当我们真正要开始在llm内部分析实体关系的时候，可能语义信息早就漂移到后面的token上去了（[4](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)、[6](https://arxiv.org/abs/2510.08613)）。因此以前的sentence embedding用句号逗号来表示语义聚合节点这件事也变得合理起来了，在一些工作中也会使用这些特殊符号作为reasoning的中间载体（[4](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)、[6](https://arxiv.org/abs/2510.08613)）。但是这里我们可以再进一步思考，llm在pretrain阶段是不会有人教他句号逗号是来分割句子的，那么为什么这些special token可以承担语义信息的功能？我们在之前的工作中讨论过如果数据分布呈现一些性质（[8](https://proceedings.mlr.press/v306/dai26k.html)），如一个token的前端信息组合非常丰富，那么当前token大概率会被视作一个关键节点用来收集前序信息。因此我们重新定义了diversity score这个指标对语料中的token进行评估，主要表达形式是
+节点可以是一个实体的语义，不过在之前的llm circuit分析研究中，会发现随着llm层数的叠加，语义会逐渐向后面的token聚集，也就是说，当我们真正要开始在llm内部分析实体关系的时候，可能语义信息早就漂移到后面的token上去了（[4](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)、[6](https://arxiv.org/abs/2510.08613)）。因此以前的sentence embedding用句号逗号来表示语义聚合节点这件事也变得合理起来了，在一些工作中也会使用这些特殊符号作为reasoning的中间载体（[6](https://arxiv.org/abs/2510.08613)）。但是这里我们可以再进一步思考，llm在pretrain阶段是不会有人教他句号逗号是来分割句子的，那么为什么这些special token可以承担语义信息的功能？我们在之前的工作中讨论过如果数据分布呈现一些性质（[8](https://proceedings.mlr.press/v306/dai26k.html)），如一个token的前端信息组合非常丰富，那么当前token大概率会被视作一个关键节点用来收集前序信息。因此我们重新定义了diversity score这个指标对语料中的token进行评估，主要表达形式是
 
 {% include graft-math.html key="diversity" label="前序 token 多样性" %}
 

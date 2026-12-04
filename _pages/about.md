@@ -10,6 +10,8 @@ redirect_from:
 ---
 Hello! I'm Xinnan Dai, a third-year PhD student at Michigan State University, under the guidance of Prof. [Jiliang Tang](https://cse.msu.edu/~tangjili/index.html). Before that, I obtained bachelor's and master's degrees at Southwest University of Science and Technology and ShanghaiTech University, respectively. I was also a research intern at Microsoft Research Asia, mentored by [Caihua Shan](https://www.microsoft.com/en-us/research/people/caihuashan/) and [Dongsheng Li](https://www.microsoft.com/en-us/research/people/dongsli/).
 
+I currently work on data selection for LLM mid-training at ByteDance.
+
 My research interests include **LLMs and graph reasoning**, graph neural networks and AI for Science (specifically single-cell analysis).
 
 I'm open to any internship opportunities.
