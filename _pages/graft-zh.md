@@ -26,11 +26,7 @@ translation_url: /posts/2026/12/graft/
 
 #### 节点是什么
 
-节点可以是一个实体的语义，不过在之前的llm circuit分析研究中，会发现随着llm层数的叠加，语义会逐渐向后面的token聚集，也就是说，当我们真正要开始在llm内部分析实体关系的时候，可能语义信息早就漂移到后面的token上去了（[4](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)、[6](https://arxiv.org/abs/2510.08613)）。因此，用句号和逗号所在位置的隐状态来表征句子或分句的语义是合理的。已有工作发现，逗号等标点的表征可以保留相当多的前文信息（[12](https://aclanthology.org/2025.findings-naacl.432/)）。我们之前的电路分析也发现，句号等 token 可以在推理过程中聚合来自多个位置的信息（[6](https://arxiv.org/abs/2510.08613)）。
-
-文本边界也可以帮助划分推理图中的步骤。例如，一种方法按换行划分推理步骤，对每一步的平均隐状态做聚类来构图（[5](https://arxiv.org/abs/2506.05744)）。另一种方法利用句号和换行等线索初步切分推理文本，再识别更细的节点并建立语篇图（[13](https://aclanthology.org/2026.emnlp-main.670/)）。
-
-但是这里我们可以再进一步思考，llm在pretrain阶段是不会有人教他句号逗号是来分割句子的，那么为什么这些special token可以承担语义信息的功能？我们在之前的工作中讨论过如果数据分布呈现一些性质（[8](https://proceedings.mlr.press/v306/dai26k.html)），如一个token的前端信息组合非常丰富，那么当前token大概率会被视作一个关键节点用来收集前序信息。因此我们重新定义了diversity score这个指标对语料中的token进行评估，主要表达形式是
+节点可以是一个实体的语义，不过在之前的llm circuit分析研究中，会发现随着llm层数的叠加，语义会逐渐向后面的token聚集，也就是说，当我们真正要开始在llm内部分析实体关系的时候，可能语义信息早就漂移到后面的token上去了（[4](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)、[6](https://arxiv.org/abs/2510.08613)）。因此以前的sentence embedding用句号逗号来表示语义聚合节点这件事也变得合理起来了，在一些工作中也会使用这些特殊符号作为reasoning的中间载体（[6](https://arxiv.org/abs/2510.08613)、[12](https://aclanthology.org/2025.findings-naacl.432/)、[13](https://aclanthology.org/2026.emnlp-main.670/)）。但是这里我们可以再进一步思考，llm在pretrain阶段是不会有人教他句号逗号是来分割句子的，那么为什么这些special token可以承担语义信息的功能？我们在之前的工作中讨论过如果数据分布呈现一些性质（[8](https://proceedings.mlr.press/v306/dai26k.html)），如一个token的前端信息组合非常丰富，那么当前token大概率会被视作一个关键节点用来收集前序信息。因此我们重新定义了diversity score这个指标对语料中的token进行评估，主要表达形式是
 
 {% include graft-math.html key="diversity" label="前序 token 多样性" %}
 
