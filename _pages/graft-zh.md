@@ -1,5 +1,5 @@
 ---
-title: "LLM 的内部知识结构理解和数据筛选（面向中期训练）"
+title: "LLM 的内部知识结构理解和数据筛选（面向中期训练）（GRAFT）"
 date: 2026-12-03
 permalink: /posts/2026/12/graft/zh/
 graft_article: true
