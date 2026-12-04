@@ -1,0 +1,7 @@
+{% assign figure_url = include.file | prepend: '/assets/images/graft/' | relative_url %}
+<figure class="graft-figure" id="{{ include.id }}">
+  <a href="{{ figure_url }}" target="_blank" rel="noopener">
+    <img src="{{ figure_url }}" alt="{{ include.alt | escape }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" decoding="async">
+  </a>
+  <figcaption>{{ include.caption | escape }}</figcaption>
+</figure>

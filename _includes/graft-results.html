@@ -1,0 +1,28 @@
+{% assign results = site.data.graft_results[include.dataset] %}
+<p id="{{ include.dataset }}-caption" class="graft-table-caption">{{ include.caption | escape }}</p>
+<div class="graft-table-wrap" role="region" aria-labelledby="{{ include.dataset }}-caption" tabindex="0">
+  <table aria-labelledby="{{ include.dataset }}-caption">
+    <thead>
+      <tr>
+        <th scope="col">{% if page.lang == 'zh-CN' %}方法{% else %}Method{% endif %}</th>
+        {% for column in results.columns %}<th scope="col">{{ column | escape }}</th>{% endfor %}
+      </tr>
+    </thead>
+    {% for group in results.groups %}
+      <tbody>
+        <tr class="graft-model"><th scope="rowgroup" colspan="{{ results.columns.size | plus: 1 }}">{{ group.name }}</th></tr>
+        {% for row in group.rows %}
+          <tr{% if row.method == 'GRAFT' %} class="graft-method"{% endif %}>
+            <th scope="row">{{ row.method }}</th>
+            {% for score in row.scores %}
+              <td>
+                {% if score.mark == 'best' %}<strong>{{ score.value }}</strong>{% elsif score.mark == 'second' %}<u>{{ score.value }}</u>{% else %}{{ score.value }}{% endif %}
+                {% if score.std %}<small>±{{ score.std }}</small>{% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    {% endfor %}
+  </table>
+</div>

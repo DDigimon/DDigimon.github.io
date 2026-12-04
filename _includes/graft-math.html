@@ -1,0 +1,4 @@
+{% assign equation = site.data.graft_equations[include.key] %}
+<div class="graft-equation" role="region" aria-label="{{ include.label | escape }}" tabindex="0">
+  <script type="math/tex; mode=display">{{ equation }}</script>
+</div>

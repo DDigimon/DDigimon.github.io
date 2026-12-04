@@ -1,0 +1,14 @@
+diversity: |
+  D_{\mathrm{prev}}^{(W)}(t)=\exp\!\left(
+  -\sum_{u\in\mathcal{P}_W(t)}p_W(u\mid t)\log p_W(u\mid t)\right).
+window: |
+  \mathcal{P}_W(t)=\{\max(1,t-W),\ldots,t-1\}.
+branch-fraction: |
+  \mathrm{BF}^{(l)}=\mathrm{BF}\!\left(G^{(l)}\right)=
+  \underbrace{\frac{N_{d>0}^{(l)}}{N^{(l)}}}_{\text{non-isolated nodes}}
+  \cdot
+  \underbrace{\frac{\sum_{v\in V^{(l)}} d_v^{(l)}\bigl(d_v^{(l)}-1\bigr)}
+  {\sum_{v\in V^{(l)}}\bigl(d_v^{(l)}\bigr)^2}}_{\text{degree structure}}.
+image-counts: |
+  C_{kj}^{(W)}=\sum_{n=1}^{N}\sum_{i=W+1}^{L_n}\sum_{\ell=1}^{W}
+  \mathbf{1}\!\left[z_i^{(n)}=k\right]\mathbf{1}\!\left[z_{i-\ell}^{(n)}=j\right].

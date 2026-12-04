@@ -1,0 +1,284 @@
+# Benchmark tables transcribed from GRAFT Overleaf table sources.
+three_billion:
+  columns: ["MMLU", "ARC-E", "ARC-C", "CSQA", "QASC", "MMLU-Pro", "PIQA", "OpenBook", "AGIEval", "Hella", "Macro", "Avg. Rank"]
+  groups:
+    - name: "SmolLM2-1.7B"
+      rows:
+        - method: "Base"
+          scores:
+            - {"value": "20.75", "std": "0.03"}
+            - {"value": "32.38", "std": "0.16"}
+            - {"value": "26.24", "std": "0.09"}
+            - {"value": "17.22", "std": "0.08"}
+            - {"value": "14.47", "std": "0.12"}
+            - {"value": "6.83", "std": "0.04"}
+            - {"value": "26.59", "std": "0.19"}
+            - {"value": "25.60", "std": "0.37"}
+            - {"value": "14.28", "std": "0.08"}
+            - {"value": "8.23", "std": "0.09"}
+            - {"value": "19.26", "std": "0.03"}
+            - {"value": "6.50"}
+        - method: "Random"
+          scores:
+            - {"value": "37.53", "std": "0.08"}
+            - {"value": "54.57", "std": "0.12"}
+            - {"value": "44.94", "std": "0.19"}
+            - {"value": "26.78", "std": "0.07"}
+            - {"value": "22.81", "std": "0.41"}
+            - {"value": "17.72", "std": "0.13"}
+            - {"value": "51.10", "std": "0.24"}
+            - {"value": "49.65", "std": "0.62"}
+            - {"value": "39.64", "std": "0.16"}
+            - {"value": "35.60", "std": "0.15"}
+            - {"value": "38.03", "std": "0.02"}
+            - {"value": "4.90"}
+        - method: "DCLM"
+          scores:
+            - {"value": "16.37", "std": "0.06"}
+            - {"value": "20.21", "std": "0.16"}
+            - {"value": "19.22", "std": "0.11"}
+            - {"value": "13.76", "std": "0.20"}
+            - {"value": "9.23", "std": "0.22"}
+            - {"value": "13.08", "std": "0.12"}
+            - {"value": "34.09", "std": "0.34"}
+            - {"value": "37.55", "std": "0.44"}
+            - {"value": "29.39", "std": "0.08"}
+            - {"value": "29.02", "std": "0.12"}
+            - {"value": "22.19", "std": "0.06"}
+            - {"value": "6.50"}
+        - method: "QuRating"
+          scores:
+            - {"value": "44.23", "std": "0.05"}
+            - {"value": "68.48", "std": "0.16"}
+            - {"value": "55.95", "std": "0.32"}
+            - {"value": "44.90", "std": "0.27"}
+            - {"value": "36.96", "std": "0.31"}
+            - {"value": "22.21", "std": "0.18", "mark": "best"}
+            - {"value": "63.49", "std": "0.23"}
+            - {"value": "59.65", "std": "0.70", "mark": "best"}
+            - {"value": "45.57", "std": "0.00", "mark": "best"}
+            - {"value": "37.47", "std": "0.19", "mark": "second"}
+            - {"value": "47.89", "std": "0.08"}
+            - {"value": "2.50", "mark": "best"}
+        - method: "PPL"
+          scores:
+            - {"value": "45.14", "std": "0.07", "mark": "second"}
+            - {"value": "77.62", "std": "0.11", "mark": "best"}
+            - {"value": "58.94", "std": "0.49", "mark": "best"}
+            - {"value": "46.66", "std": "0.14", "mark": "second"}
+            - {"value": "40.42", "std": "0.22", "mark": "second"}
+            - {"value": "19.36", "std": "0.18"}
+            - {"value": "64.84", "std": "0.20", "mark": "best"}
+            - {"value": "51.60", "std": "0.59"}
+            - {"value": "40.31", "std": "0.24"}
+            - {"value": "35.13", "std": "0.10"}
+            - {"value": "48.00", "std": "0.04", "mark": "second"}
+            - {"value": "2.60", "mark": "second"}
+        - method: "Attn-Inf"
+          scores:
+            - {"value": "45.35", "std": "0.04", "mark": "best"}
+            - {"value": "72.00", "std": "0.17", "mark": "second"}
+            - {"value": "56.29", "std": "0.26"}
+            - {"value": "39.56", "std": "0.40"}
+            - {"value": "34.61", "std": "0.31"}
+            - {"value": "20.58", "std": "0.06", "mark": "second"}
+            - {"value": "61.28", "std": "0.21"}
+            - {"value": "58.35", "std": "0.34", "mark": "second"}
+            - {"value": "44.15", "std": "0.00", "mark": "second"}
+            - {"value": "41.76", "std": "0.26", "mark": "best"}
+            - {"value": "47.39", "std": "0.09"}
+            - {"value": "2.50", "mark": "best"}
+        - method: "GRAFT"
+          scores:
+            - {"value": "43.54", "std": "0.04"}
+            - {"value": "70.24", "std": "0.25"}
+            - {"value": "57.17", "std": "0.35", "mark": "second"}
+            - {"value": "49.00", "std": "0.22", "mark": "best"}
+            - {"value": "40.52", "std": "0.27", "mark": "best"}
+            - {"value": "20.34", "std": "0.06"}
+            - {"value": "63.64", "std": "0.24", "mark": "second"}
+            - {"value": "56.45", "std": "1.12"}
+            - {"value": "43.20", "std": "0.00"}
+            - {"value": "36.71", "std": "0.25"}
+            - {"value": "48.08", "std": "0.13", "mark": "best"}
+            - {"value": "2.50", "mark": "best"}
+    - name: "Qwen2.5-3B"
+      rows:
+        - method: "Base"
+          scores:
+            - {"value": "43.93", "std": "0.04"}
+            - {"value": "69.16", "std": "0.15"}
+            - {"value": "57.85", "std": "0.09"}
+            - {"value": "48.46", "std": "0.09"}
+            - {"value": "44.85", "std": "0.16"}
+            - {"value": "32.27", "std": "0.09"}
+            - {"value": "67.30", "std": "0.19"}
+            - {"value": "61.13", "std": "1.55"}
+            - {"value": "57.38", "std": "0.24", "mark": "second"}
+            - {"value": "57.66", "std": "0.28"}
+            - {"value": "54.00", "std": "0.12"}
+            - {"value": "5.70"}
+        - method: "Random"
+          scores:
+            - {"value": "55.17", "std": "0.05"}
+            - {"value": "80.51", "std": "0.15"}
+            - {"value": "69.48", "std": "0.13"}
+            - {"value": "65.93", "std": "0.08"}
+            - {"value": "60.01", "std": "0.41"}
+            - {"value": "41.58", "std": "0.12"}
+            - {"value": "76.24", "std": "0.16"}
+            - {"value": "71.60", "std": "1.00"}
+            - {"value": "44.88", "std": "0.97"}
+            - {"value": "53.80", "std": "0.37"}
+            - {"value": "61.92", "std": "0.07"}
+            - {"value": "4.30"}
+        - method: "DCLM"
+          scores:
+            - {"value": "43.81", "std": "0.02"}
+            - {"value": "64.73", "std": "0.11"}
+            - {"value": "58.87", "std": "0.09"}
+            - {"value": "61.37", "std": "0.05"}
+            - {"value": "53.42", "std": "0.06"}
+            - {"value": "38.84", "std": "0.12"}
+            - {"value": "70.89", "std": "0.24"}
+            - {"value": "59.40", "std": "1.74"}
+            - {"value": "39.24", "std": "0.16"}
+            - {"value": "52.49", "std": "0.29"}
+            - {"value": "54.31", "std": "0.15"}
+            - {"value": "6.50"}
+        - method: "QuRating"
+          scores:
+            - {"value": "62.09", "std": "0.07", "mark": "second"}
+            - {"value": "92.44", "std": "0.09", "mark": "best"}
+            - {"value": "81.80", "std": "0.18", "mark": "best"}
+            - {"value": "71.09", "std": "0.14", "mark": "second"}
+            - {"value": "71.89", "std": "0.12", "mark": "best"}
+            - {"value": "42.75", "std": "0.07"}
+            - {"value": "78.40", "std": "0.30"}
+            - {"value": "81.60", "std": "0.00", "mark": "best"}
+            - {"value": "49.58", "std": "0.51"}
+            - {"value": "57.68", "std": "0.15", "mark": "second"}
+            - {"value": "68.93", "std": "0.05", "mark": "second"}
+            - {"value": "2.00", "mark": "second"}
+        - method: "PPL"
+          scores:
+            - {"value": "53.61", "std": "0.10"}
+            - {"value": "82.67", "std": "0.11"}
+            - {"value": "74.54", "std": "0.18"}
+            - {"value": "68.50", "std": "0.13"}
+            - {"value": "68.14", "std": "0.29"}
+            - {"value": "42.29", "std": "0.07"}
+            - {"value": "78.80", "std": "0.08", "mark": "second"}
+            - {"value": "79.00", "std": "0.69"}
+            - {"value": "43.72", "std": "0.80"}
+            - {"value": "57.48", "std": "0.29"}
+            - {"value": "64.87", "std": "0.10"}
+            - {"value": "3.40"}
+        - method: "Attn-Inf"
+          scores:
+            - {"value": "51.57", "std": "0.04"}
+            - {"value": "68.80", "std": "0.02"}
+            - {"value": "64.39", "std": "0.26"}
+            - {"value": "64.84", "std": "0.13"}
+            - {"value": "55.29", "std": "0.60"}
+            - {"value": "43.21", "std": "0.02", "mark": "second"}
+            - {"value": "78.78", "std": "0.20"}
+            - {"value": "65.40", "std": "1.04"}
+            - {"value": "41.88", "std": "0.97"}
+            - {"value": "56.38", "std": "0.21"}
+            - {"value": "59.05", "std": "0.13"}
+            - {"value": "4.70"}
+        - method: "GRAFT"
+          scores:
+            - {"value": "62.63", "std": "0.05", "mark": "best"}
+            - {"value": "91.67", "std": "0.04", "mark": "second"}
+            - {"value": "81.11", "std": "0.26", "mark": "second"}
+            - {"value": "72.07", "std": "0.08", "mark": "best"}
+            - {"value": "70.48", "std": "0.06", "mark": "second"}
+            - {"value": "43.60", "std": "0.04", "mark": "best"}
+            - {"value": "79.63", "std": "0.14", "mark": "best"}
+            - {"value": "81.13", "std": "0.83", "mark": "second"}
+            - {"value": "58.18", "std": "0.78", "mark": "best"}
+            - {"value": "59.83", "std": "0.05", "mark": "best"}
+            - {"value": "70.03", "std": "0.06", "mark": "best"}
+            - {"value": "1.40", "mark": "best"}
+one_billion:
+  columns: ["MMLU", "ARC-E", "ARC-C", "CSQA", "QASC", "MMLU-Pro", "PIQA", "OpenBook", "AGIEval", "Hella", "Macro", "Avg. Rank", "Δ Base"]
+  groups:
+    - name: "Qwen3-8B"
+      rows:
+        - method: "Base"
+          scores:
+            - {"value": "69.02", "std": "0.09"}
+            - {"value": "92.76", "std": "0.08"}
+            - {"value": "88.65", "std": "0.09"}
+            - {"value": "79.42", "std": "0.17"}
+            - {"value": "79.27", "std": "0.39"}
+            - {"value": "56.13", "std": "0.09"}
+            - {"value": "83.22", "std": "0.11"}
+            - {"value": "87.93", "std": "0.50"}
+            - {"value": "73.52", "std": "0.87"}
+            - {"value": "77.19", "std": "0.20", "mark": "best"}
+            - {"value": "78.71", "std": "0.10"}
+            - {"value": "4.50"}
+            - {"value": "—"}
+        - method: "Random"
+          scores:
+            - {"value": "75.35", "std": "0.01"}
+            - {"value": "96.93", "std": "0.04"}
+            - {"value": "92.58", "std": "0.15", "mark": "second"}
+            - {"value": "80.51", "std": "0.00", "mark": "best"}
+            - {"value": "81.25", "std": "0.16"}
+            - {"value": "59.95", "std": "0.08"}
+            - {"value": "86.42", "std": "0.30"}
+            - {"value": "89.13", "std": "0.31"}
+            - {"value": "76.74", "std": "0.27"}
+            - {"value": "69.48", "std": "0.16"}
+            - {"value": "80.83", "std": "0.00"}
+            - {"value": "2.90", "mark": "second"}
+            - {"value": "+2.12", "std": "0.11"}
+        - method: "DCLM"
+          scores:
+            - {"value": "72.93", "std": "0.07"}
+            - {"value": "97.14", "std": "0.04", "mark": "second"}
+            - {"value": "92.63", "std": "0.10", "mark": "best"}
+            - {"value": "78.95", "std": "0.00"}
+            - {"value": "80.31", "std": "0.06"}
+            - {"value": "63.30", "std": "0.05"}
+            - {"value": "88.05", "std": "0.08", "mark": "best"}
+            - {"value": "89.00", "std": "0.20"}
+            - {"value": "78.59", "std": "0.40", "mark": "second"}
+            - {"value": "68.89", "std": "0.16"}
+            - {"value": "80.98", "std": "0.05"}
+            - {"value": "3.10"}
+            - {"value": "+2.27", "std": "0.06"}
+        - method: "QuRating"
+          scores:
+            - {"value": "76.16", "std": "0.07", "mark": "second"}
+            - {"value": "96.63", "std": "0.04"}
+            - {"value": "91.64", "std": "0.09"}
+            - {"value": "79.69", "std": "0.08"}
+            - {"value": "83.01", "std": "0.16", "mark": "second"}
+            - {"value": "64.29", "std": "0.07", "mark": "second"}
+            - {"value": "86.76", "std": "0.13"}
+            - {"value": "90.53", "std": "0.76", "mark": "best"}
+            - {"value": "76.48", "std": "0.80"}
+            - {"value": "69.13", "std": "0.46"}
+            - {"value": "81.43", "std": "0.16", "mark": "second"}
+            - {"value": "2.90", "mark": "second"}
+            - {"value": "+2.72", "std": "0.07", "mark": "second"}
+        - method: "GRAFT"
+          scores:
+            - {"value": "76.47", "std": "0.09", "mark": "best"}
+            - {"value": "97.28", "std": "0.06", "mark": "best"}
+            - {"value": "92.15", "std": "0.09"}
+            - {"value": "80.32", "std": "0.13", "mark": "second"}
+            - {"value": "83.12", "std": "0.06", "mark": "best"}
+            - {"value": "64.47", "std": "0.09", "mark": "best"}
+            - {"value": "86.80", "std": "0.13", "mark": "second"}
+            - {"value": "90.13", "std": "1.21", "mark": "second"}
+            - {"value": "79.48", "std": "0.51", "mark": "best"}
+            - {"value": "74.51", "std": "0.16", "mark": "second"}
+            - {"value": "82.47", "std": "0.10", "mark": "best"}
+            - {"value": "1.60", "mark": "best"}
+            - {"value": "+3.76", "std": "0.19", "mark": "best"}
