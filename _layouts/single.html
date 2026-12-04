@@ -4,6 +4,13 @@ layout: default
 
 {% include base_path %}
 
+{% assign blog_post = false %}
+{% if page.collection == 'posts' or page.graft_article %}
+  {% assign blog_post = true %}
+  {% assign section_label = site.data.ui-text[site.locale].toc_label | default: 'On This Page' %}
+  {% if page.lang == 'zh-CN' %}{% assign section_label = '章节目录' %}{% endif %}
+{% endif %}
+
 {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
   {% include page__hero.html %}
 {% endif %}
@@ -14,8 +21,12 @@ layout: default
   {% endunless %}
 {% endif %}
 
-<div id="main" role="main">
-  {% include sidebar.html %}
+<div id="main"{% if blog_post %} class="blog-post"{% endif %} role="main">
+  {% if blog_post %}
+    <div class="blog-post__sidebar">{% include sidebar.html sticky=false %}</div>
+  {% else %}
+    {% include sidebar.html %}
+  {% endif %}
 
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
@@ -53,6 +64,15 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
+        {% if page.graft_article %}{% include graft-article-nav.html %}{% endif %}
+        {% if blog_post %}
+          <nav class="blog-sections" aria-label="{{ section_label | escape }}" hidden>
+            <details>
+              <summary>{{ section_label | escape }}</summary>
+              <ul></ul>
+            </details>
+          </nav>
+        {% endif %}
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
@@ -88,3 +108,5 @@ layout: default
     </div>
   {% endif %}
 </div>
+
+{% if blog_post %}<script src="{{ '/assets/js/blog-sections.js' | relative_url }}" defer></script>{% endif %}

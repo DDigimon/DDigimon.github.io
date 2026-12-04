@@ -8,8 +8,6 @@ translation_lang: en
 translation_url: /posts/2026/12/graft/
 ---
 
-{% include graft-article-nav.html %}
-
 ## 前言
 {: #motivation }
 

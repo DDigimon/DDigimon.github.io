@@ -1,29 +1,5 @@
 {% if page.lang == 'zh-CN' %}
   <a class="btn btn--info graft-language" href="{{ page.translation_url | relative_url }}" lang="en" hreflang="en">Read in English</a>
-  <nav class="graft-contents" aria-label="文章目录">
-    <strong>目录</strong>
-    <ul>
-      <li><a href="#motivation">前言</a></li>
-      <li><a href="#latent-knowledge">LLM 基于隐空间的理解</a></li>
-      <li><a href="#data-selection">基于知识的数据筛选</a></li>
-      <li><a href="#results">实验效果</a></li>
-      <li><a href="#vision-language">VLM 隐空间</a></li>
-      <li><a href="#conclusion">总结</a></li>
-      <li><a href="#references">参考文献</a></li>
-    </ul>
-  </nav>
 {% else %}
   <a class="btn btn--info graft-language" href="{{ page.translation_url | relative_url }}" lang="zh-CN" hreflang="zh-CN">阅读中文原文</a>
-  <nav class="graft-contents" aria-label="Article contents">
-    <strong>Contents</strong>
-    <ul>
-      <li><a href="#motivation">Motivation</a></li>
-      <li><a href="#latent-knowledge">Latent knowledge in LLMs</a></li>
-      <li><a href="#data-selection">Knowledge-guided data selection</a></li>
-      <li><a href="#results">Results and analysis</a></li>
-      <li><a href="#vision-language">Image tokens in VLMs</a></li>
-      <li><a href="#conclusion">Conclusion</a></li>
-      <li><a href="#references">References</a></li>
-    </ul>
-  </nav>
 {% endif %}

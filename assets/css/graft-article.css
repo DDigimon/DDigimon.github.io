@@ -1,16 +1,5 @@
 .page__content .graft-language { text-decoration: none; }
 
-.graft-contents {
-  margin: .25rem 0 2rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid #dbe4ed;
-  border-radius: 6px;
-  background: #f6f9fc;
-}
-.graft-contents ul { margin: .5rem 0 0; padding-left: 1.25rem; }
-.graft-contents li + li { margin-top: .25rem; }
-.page__content h2[id] { scroll-margin-top: 1.5rem; }
-
 .page__content .graft-figure {
   display: block;
   margin: 1.75rem 0;
@@ -35,5 +24,4 @@
 
 @media (max-width: 600px) {
   .page__content .graft-figure { margin-inline: 0; padding: .5rem; }
-  .graft-contents { padding: .75rem .9rem; }
 }
