@@ -17,9 +17,31 @@
       <a class="pigeon-plaza__profile-link" href="{{ destination | escape }}" target="_blank" rel="noopener noreferrer">
         {{ member.page_kind | default: 'Homepage' | escape }} <span aria-hidden="true">↗</span>
       </a>
-      {% if member.works.size > 0 %}
+      {% if member.sections.size > 0 %}
         <div class="pigeon-plaza__works">
-          <ul>
+          <div class="pigeon-plaza__work-scroll" tabindex="0" role="region" aria-label="{{ member.name | escape }}'s research and activities">
+            {% for section in member.sections %}
+              <section class="pigeon-plaza__work-section">
+                <h3>{{ section.heading | escape }}</h3>
+                <ul>
+                  {% for item in section.items %}
+                    <li>
+                      {% if item.url %}
+                        <a href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}</a>
+                      {% else %}
+                        {{ item.title | escape }}
+                      {% endif %}
+                      <span>{{ item.detail | escape }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </section>
+            {% endfor %}
+          </div>
+        </div>
+      {% elsif member.works.size > 0 %}
+        <div class="pigeon-plaza__works">
+          <ul class="pigeon-plaza__work-scroll">
             {% for work_id in member.works %}
               {% assign work = site.data.pigeon_plaza.works[work_id] %}
               {% assign work_url = work.url %}

@@ -78,8 +78,43 @@ members:
     name: Robin Luo
     url: https://www.luor.org/
     affiliation: Northwestern University
-    overview: Computer science PhD candidate working on AI safety, efficient reasoning, and foundation models.
-    works: [efficient-reasoning-colm]
+    overview: CS PhD candidate working on AI safety, efficient reasoning, and foundation models. Adobe Fellow and DAAD AINeT Fellow. First or co-first author of 5 papers at NeurIPS, ICML, ICLR, and COLM.
+    sections:
+      - heading: FELLOWSHIPS
+        items:
+          - title: Adobe Fellow · DAAD AINeT Fellow
+            detail: 2026 · 2025
+      - heading: SELECTED PAPERS
+        items:
+          - title: Attention Sinks and Outliers in Attention Residuals
+            detail: NeurIPS 2026 · First author
+            url: https://arxiv.org/abs/2605.17887
+          - title: "Contrastive Reasoning Alignment: Reinforcement Learning from Hidden Representations"
+            detail: ICML 2026 · First author
+            url: https://proceedings.mlr.press/v306/luo26x.html
+          - title: "FROST: Filtering Reasoning Outliers with Attention for Efficient Reasoning"
+            detail: ICLR 2026 · First author
+            url: https://arxiv.org/abs/2601.19001
+          - title: Decoupled Alignment for Robust Plug-and-Play Adaptation
+            detail: COLM 2026 · First author
+            url: https://arxiv.org/abs/2406.01514
+          - title: Fast and Low-Cost Genomic Foundation Models via Outlier Removal
+            detail: ICML 2025 · Co-first author
+            url: https://proceedings.mlr.press/v267/luo25g.html
+          - title: Outlier-Efficient Hopfield Layers for Large Transformer-Based Models
+            detail: ICML 2024 · Co-author
+            url: https://proceedings.mlr.press/v235/hu24a.html
+      - heading: SERVICE & COMMUNITY
+        items:
+          - title: The 1st Workshop on Efficient Spatial Reasoning
+            detail: ICLR 2026 · Co-organizer
+            url: https://sites.google.com/ucsd.edu/efficient-spatial-reasoning/home
+          - title: The 2nd Workshop on Efficient Reasoning
+            detail: COLM 2026 · Co-organizer
+            url: https://wdlctc.github.io/efficient-reasoning-2026/
+          - title: GLB² (Growing LLMs Beyond Boundaries)
+            detail: Founder · 50+ member open-source research community
+            url: https://growing-llms-beyond-boundaries.github.io/growing-llms-beyond-boundaries.io/
 
 works:
   graft:
@@ -93,7 +128,6 @@ works:
     roles:
       "12": Panelist
       "17": Co-organizer
-      "21": Co-organizer
   onona:
     title: "onóna: Twin Embeddings with Tied Unembeddings"
     venue: arXiv 2026
