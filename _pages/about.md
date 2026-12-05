@@ -12,7 +12,7 @@ Hello! I'm Xinnan Dai, a third-year PhD student at Michigan State University, un
 
 I currently work on data selection for LLM mid-training at ByteDance.
 
-My research interests include **training data analysis, model training, and simulation for physical AI**. In the future, I would like to explore **new forms of human–AI interaction**.
+My research interests include **data understanding and LLM training**, as well as **simulation for physical AI**. In the future, I would like to explore **new forms of human–AI interaction**.
 
 I'm open to any internship opportunities.
 
