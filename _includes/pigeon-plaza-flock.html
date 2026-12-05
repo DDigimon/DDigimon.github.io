@@ -1,0 +1,138 @@
+{% comment %}
+  Selected from the approved pigeon flock. Each row is:
+  ID | x% | y% | facing | body | head | purple | green | beak | cere | white eye ring | wing pattern | marks | wing | optional accent
+  The body and head groups are animated by pigeon-plaza.js.
+{% endcomment %}
+{%- capture flock -%}
+01|15|28|1|#bfc1be|#bfc1be|#9a92a4|#84aaa1|#b99a7c|#f3eee0|false|none|#8e9693|#aeb5b0;
+16|39|29|-1|#737572|#434645|#796a7c|#637e70|#8c8271|#e8e2d4|true|pied|#eeeae0|#626461;
+07|63|26|1|#aa887a|#916b5d|#a1848f|#929582|#9b7f65|#eee4d7|false|none|#835e52|#996f60;
+10|86|31|-1|#f1f0e9|#f4f2eb|#e8e5e8|#e3e9e2|#c5ae94|#faf6eb|false|none|#c8c9bf|#e5e7de;
+12|18|54|-1|#a2adb0|#6e7f83|#8b7c91|#708d83|#7e7768|#e6e4d8|true|check|#5c6d71|#8c9c9f;
+17|43|58|1|#d9cebb|#8e7863|#9b8695|#8d9b82|#a08b71|#f0e7d8|false|pied|#90735c|#c4b297;
+05|65|53|-1|#5d6462|#484f4f|#746577|#607e71|#716b5f|#deded2|true|none|#414c49|#515b57;
+14|84|57|1|#c6cdcb|#9ca9aa|#aaa2b2|#91afa3|#9a927f|#efebdf|false|speckle|#7a8989|#b4c0bc;
+06|14|80|1|#9c8470|#796754|#8e7888|#7b8b74|#8f7b62|#e9dfd1|true|none|#715e4e|#8c725f;
+19|36|85|-1|#d4c9b1|#b6aa94|#b5a8b3|#adb69f|#b6a283|#f4ecdc|false|speckle|#9b8b73|#c4b89d;
+20|60|80|1|#deded7|#555b5b|#8c8094|#789786|#a2957f|#eee8db|false|pied|#646b6a|#d2d4cf;
+18|83|84|-1|#b49786|#96735f|#a08b9a|#98a08b|#a28a6e|#eee3d3|false|check|#825e4d|#a18470;
+21|52|42|-1|#c78361|#5b4e48|#866c59|#887663|#d8ad65|#e5c78e|false|none|#726052|#88796d|robin
+{%- endcapture -%}
+{%- assign birds = flock | split: ";" -%}
+{%- for bird in birds -%}
+  {%- assign variant = bird | strip | split: "|" -%}
+  {%- assign bird_id = variant[0] -%}
+  {%- assign wing_pattern = variant[11] -%}
+  {%- assign accent = variant[14] -%}
+  {%- assign member = site.data.pigeon_plaza.members[bird_id] -%}
+  {%- assign destination = member.url -%}
+  {%- if destination == '/' -%}{%- assign destination = '/' | relative_url -%}{%- endif -%}
+  <div class="pigeon-plaza__bird" style="--rest-x: {{ variant[1] }}%; --rest-y: {{ variant[2] }}%; --bird-facing: {{ variant[3] }}">
+    <a class="pigeon-plaza__sprite" href="{{ destination | escape }}" target="_blank" rel="noopener noreferrer"
+       data-plaza-member="{{ bird_id }}" aria-controls="plaza-profile-{{ bird_id }}" aria-label="{{ member.name | escape }}">
+      <svg xmlns="http://www.w3.org/2000/svg" class="pigeon-plaza__art" viewBox="65 78 155 123" width="310" height="246" aria-hidden="true" focusable="false"
+        style="--rp-ink: #754b32; --rp-body: {{ variant[4] }}; --flock-head: {{ variant[5] }}; --rp-purple: {{ variant[6] }}; --rp-green: {{ variant[7] }}; --flock-beak: {{ variant[8] }}; --flock-cere: {{ variant[9] }}; --flock-mark: {{ variant[12] }}; --flock-wing: {{ variant[13] }}">
+        <defs>
+          <path id="plaza-head-{{ bird_id }}" d="M132 149C133 136 134 124 134 116C134 102 141 91 153 89C166 85 179 90 184 102C188 112 186 122 186 129C186 136 170 145 154 149C145 151 138 151 132 149Z"/>
+          <path id="plaza-body-{{ bird_id }}" d="M97 137C109 126 123 120 137 122C156 123 176 124 185 129C188 146 181 163 171 171C160 181 145 183 130 179C111 174 97 162 87 148C81 140 75 132 77 128C78 124 81 123 85 126C82 117 87 116 91 123C94 126 96 132 97 137Z"/>
+          <clipPath id="plaza-head-clip-{{ bird_id }}">
+            <use href="#plaza-head-{{ bird_id }}"/>
+          </clipPath>
+          {%- if accent == "robin" %}
+          <clipPath id="plaza-body-clip-{{ bird_id }}">
+            <use href="#plaza-body-{{ bird_id }}"/>
+          </clipPath>
+          {%- endif %}
+          {%- if wing_pattern != "none" %}
+          <path id="plaza-wing-{{ bird_id }}" d="M106 149C111 142 120 138 130 140C139 139 147 143 151 149C148 155 140 161 130 165C120 169 110 165 106 160C103 156 103 153 106 149Z"/>
+          <clipPath id="plaza-wing-clip-{{ bird_id }}">
+            <use href="#plaza-wing-{{ bird_id }}"/>
+          </clipPath>
+          {%- endif %}
+          <filter id="plaza-outline-{{ bird_id }}" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.65" result="rp-soft-alpha"/>
+            <feComponentTransfer in="rp-soft-alpha" result="rp-smooth-alpha">
+              <feFuncA type="linear" slope="18" intercept="-8.5"/>
+            </feComponentTransfer>
+            <!-- A lower threshold gives small sprites a fractional-width outline. -->
+            <feComponentTransfer in="rp-soft-alpha" result="rp-expanded">
+              <feFuncA type="linear" slope="10" intercept="-1.7"/>
+            </feComponentTransfer>
+            <feFlood flood-color="var(--rp-ink)" result="rp-brown"/>
+            <feComposite in="rp-brown" in2="rp-expanded" operator="in" result="rp-outline"/>
+            <feFlood flood-color="var(--rp-body)" result="rp-gray"/>
+            <feComposite in="rp-gray" in2="rp-smooth-alpha" operator="in" result="rp-smooth-fill"/>
+            <feComposite in="SourceGraphic" in2="rp-smooth-alpha" operator="in" result="rp-feathers"/>
+            <feMerge>
+              <feMergeNode in="rp-outline"/>
+              <feMergeNode in="rp-smooth-fill"/>
+              <feMergeNode in="rp-feathers"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <path d="M132 178L129 186L136 187M129 186L126 188M153 178L153 185L160 186M153 185L150 187" fill="none" stroke="var(--rp-ink)" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" />
+        <g class="rp-body" filter="url(#plaza-outline-{{ bird_id }})">
+          <use href="#plaza-body-{{ bird_id }}" fill="var(--rp-body)"/>
+          <g class="rp-head">
+            <use href="#plaza-head-{{ bird_id }}" fill="var(--rp-body)"/>
+          </g>
+          {%- if accent == "robin" %}
+          <g clip-path="url(#plaza-body-clip-{{ bird_id }})">
+            <path d="M71 110H158C156 124 148 134 136 141C122 151 107 156 89 155L71 150Z" fill="var(--flock-wing)"/>
+            <path d="M109 144C118 137 133 133 144 135C138 144 123 153 109 153C105 152 105 148 109 144Z" fill="var(--flock-mark)" opacity=".63"/>
+          </g>
+          {%- endif %}
+          {%- if wing_pattern != "none" %}
+          <g clip-path="url(#plaza-wing-clip-{{ bird_id }})">
+            <use href="#plaza-wing-{{ bird_id }}" fill="var(--flock-wing)" opacity=".48"/>
+            {%- case wing_pattern -%}
+          {%- when "speckle" -%}
+            <path d="M109.2 149.1c.7-.8 2-.8 2.5.1.5.8.2 1.8-.6 2.1-.9.4-2.3-.9-1.9-2.2Z" fill="var(--flock-mark)"/>
+            <path d="M115.5 156.2c.5-.6 1.6-.8 2.2-.2.8.6.6 1.6-.3 2-.9.4-2.2-.7-1.9-1.8Z" fill="var(--flock-mark)"/>
+            <path d="M119.2 144.4c.7-.6 1.9-.4 2.2.5.3.9-.4 1.9-1.2 1.8-1-.1-1.8-1.4-1-2.3Z" fill="var(--flock-mark)"/>
+            <path d="M124 153.8c.8-.8 2.3-.5 2.7.3.5.8-.2 1.9-1.1 2.1-1 .3-2.2-1.3-1.6-2.4Z" fill="var(--flock-mark)"/>
+            <path d="M129.4 148.7c.5-.8 1.7-1 2.3-.2.6.8.2 1.8-.6 2.1-.9.2-2.2-.8-1.7-1.9Z" fill="var(--flock-mark)"/>
+            <path d="M137.2 144.3c.7-.7 2-.7 2.5.2.5.8-.1 1.9-1 2-1.1.1-2.2-1.1-1.5-2.2Z" fill="var(--flock-mark)"/>
+            <path d="M137.1 155.8c.5-.6 1.5-.9 2.2-.3.7.7.6 1.7-.3 2.1-1 .5-2.4-.6-1.9-1.8Z" fill="var(--flock-mark)"/>
+            <path d="M144.1 150.5c.7-.4 1.7-.1 1.9.7.2.7-.4 1.6-1.2 1.5-.9-.1-1.5-1.5-.7-2.2Z" fill="var(--flock-mark)"/>
+          {%- when "check" -%}
+            <path d="M108.4 148.5c1.3-2.4 4.7-4.1 7.5-4.2 1.2 0 1.7.8 1 1.8-1.1 1.7-2.8 3.4-4.9 4.3-1.7.7-4.6.2-3.6-1.9Z" fill="var(--flock-mark)"/>
+            <path d="M121 144.5c2.3-2.2 5.4-3.1 8.1-2.8 1.3.2 1.4 1.1.5 2-1.5 1.6-3.5 3-5.9 3.5-2 .4-4-.7-2.7-2.7Z" fill="var(--flock-mark)"/>
+            <path d="M135.7 144.6c2.8-1.4 5.7-.7 7.3 1 1 1 .4 1.9-.9 2.1-2.4.3-4.7.2-6.5-.5-1.2-.4-1.2-1.7.1-2.6Z" fill="var(--flock-mark)"/>
+            <path d="M110.7 156c1.8-2.5 4.6-4.3 7.2-4.9 1.5-.3 2 .6 1.3 1.8-1.3 2.3-3.1 4.2-5.1 5.2-1.7.8-4.5.5-3.4-2.1Z" fill="var(--flock-mark)"/>
+            <path d="M123.2 153.4c2.3-2.1 5.3-3.2 8.1-2.9 1.4.2 1.5 1 .6 2.1-1.5 1.9-4 3.2-6.3 3.6-1.7.3-3.9-.7-2.4-2.8Z" fill="var(--flock-mark)"/>
+            <path d="M121 160.5c1.6-1.6 4.2-2.7 6.9-2.5 1.1 0 1.5.8.9 1.7-1.2 1.7-3.2 2.9-5.3 3.3-1.7.4-3.9-.5-2.5-2.5Z" fill="var(--flock-mark)"/>
+          {%- when "pied" -%}
+            <path d="M107.5 149c1.9-3.8 5.9-6.6 10-6.3 2.1.1 2.5 2.3 4.3 3.3 1.9 1 3.5 1.6 3.4 3.8-.1 2.2-3 2.4-4.3 4.2-1.5 2.1-2.1 3.8-4.7 3.5-2.3-.2-2.3-2.7-4.6-3.6-2.6-1-5.9-1.6-4.1-4.9Z" fill="var(--flock-mark)"/>
+            <path d="M134.7 147.1c1.8-2.2 4.7-1.5 6.7-.2 2.3 1.6 4.2 1.4 4.7 3.7.4 1.9-2.4 3-3.5 4.8-1.3 2-1.8 4-4.2 4.1-2.8.1-3-2.5-4.9-3.9-2-1.5-4.2-2.9-3.5-4.8.7-1.8 3.3-2 4.7-3.7Z" fill="var(--flock-mark)"/>
+            {%- endcase %}
+          </g>
+          {%- endif %}
+          <g class="rp-head" clip-path="url(#plaza-head-clip-{{ bird_id }})">
+            {%- if variant[4] != variant[5] %}
+            <path d="M132 120C133 106 141 91 153 89C166 85 179 90 184 102C188 112 186 122 186 132C164 135 145 127 132 120Z" fill="var(--flock-head)"/>
+            {%- endif %}
+            {%- unless accent == "robin" %}
+              <path d="M133 116C146 125 161 131 185 132L184 138C161 137 144 130 131 122Z" fill="var(--rp-purple)" />
+              <path d="M136 119C151 127 167 131 186 130L185 136C168 137 151 131 134 124Z" fill="var(--rp-green)" />
+              <path d="M161 138L160.5 140.4M167.7 139.8L167.4 142M173.2 139L172.9 141.3" fill="none" stroke="var(--rp-ink)" stroke-width="1.6" stroke-linecap="round" />
+            {%- endunless %}
+          </g>
+        </g>
+        <g class="rp-body">
+          <g class="rp-head" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M183 108.5L193 112L184 115.2Z" fill="var(--flock-beak)" stroke="var(--rp-ink)" stroke-width="2.24" paint-order="stroke fill" />
+            <path d="M181.5 107.3Q183.8 104.8 185.8 107.3L186 109.4Q184 111.1 181.8 109.7Z" fill="var(--flock-cere)" stroke="var(--rp-ink)" stroke-width="1" />
+            {%- if variant[10] == "true" %}
+            <ellipse class="flock-eye-ring" cx="170" cy="111" rx="3.6" ry="3.8" fill="none" stroke="#f7f3e8" stroke-width="1.12" />
+            {%- elsif accent == "robin" %}
+            <path d="M167 108.7C168 106.9 170.4 106.7 172 107.9M168 114.3C169.5 115.5 172 115 173 113.3" fill="none" stroke="#f2e8d7" stroke-width="1.25"/>
+            {%- endif %}
+            <ellipse cx="170" cy="111" rx="2.05" ry="2.35" fill="{% if bird_id == '01' %}var(--rp-ink){% else %}#3e3029{% endif %}"/>
+          </g>
+        </g>
+      </svg>
+      <span class="pigeon-plaza__bird-name" aria-hidden="true">{{ member.name | escape }}</span>
+    </a>
+  </div>
+{%- endfor -%}

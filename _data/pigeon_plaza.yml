@@ -1,0 +1,150 @@
+# Member keys match the approved SVG variant IDs in pigeon-plaza-flock.html.
+members:
+  "01":
+    name: Xinnan Dai
+    url: /
+    overview: PhD student at Michigan State University, working on data selection for LLM training
+  "16":
+    name: Ziwei Dong
+    url: https://scholar.google.com/scholar?q=author%3A%22Ziwei+Dong%22+%22prompt+compression%22
+    page_kind: Google Scholar search
+    overview: Research includes human–computer interaction and prompt compression for language models.
+  "07":
+    name: Juanhui Li
+    url: https://juanhui28.github.io/
+    affiliation: Microsoft
+    overview: Senior Applied Scientist working on graph mining, link prediction, knowledge graphs, and language models.
+  "10":
+    name: Sisong Bei
+    url: https://scholar.google.com/scholar?q=author%3A%22Sisong+Bei%22
+    page_kind: Google Scholar search
+    overview: Research includes language model context compression and evaluation of LLM agents in multi-turn tasks.
+  "12":
+    name: Kaitao Song
+    url: https://scholar.google.com/citations?user=LLk9dR8AAAAJ
+    page_kind: Google Scholar
+    affiliation: Apple
+    overview: Researcher working on natural language processing, large language models, and agents.
+    works: [efficient-reasoning-colm, words-to-world]
+  "17":
+    name: Cheng Luo
+    url: https://wdlctc.github.io/
+    affiliation: TikTok
+    overview: Researcher working on efficient reasoning, long-context language models, and LLM training and inference.
+    works: [graft, efficient-reasoning-colm, onona, words-to-world, hallucinations]
+  "05":
+    name: Kai Guo
+    url: https://kaiguo20.github.io/
+    affiliation: Michigan State University
+    overview: Postdoctoral researcher studying graph learning, information retrieval, and graph methods for large language models.
+    works:
+      - graft
+      - beyond-static
+      - rag-fails
+      - hallucinations
+      - graphghost
+      - sequence-to-structure
+      - circuit-tracing
+  "14":
+    name: Fengze Liu
+    url: "https://scholar.google.com/citations?hl=en&user=T3EjsaAAAAAJ"
+    page_kind: Google Scholar
+    affiliation: TikTok
+    overview: Research scientist working on language model pretraining, with a background in computer vision and medical imaging.
+    works: [graft, words-to-world]
+  "06":
+    name: Aoran Wang
+    url: https://wang422003.github.io/
+    affiliation: Shanghai AI Laboratory
+    overview: Researcher working on multimodal AI for science, scientific reasoning, and the structure of dynamical systems.
+    works: [sequence-to-structure, guided-structural]
+  "19":
+    name: Ching-Yuen Huang
+    url: https://luckfort.github.io/
+    affiliation: Rutgers University
+    overview: Computer science PhD student researching efficient foundation models, Transformer internals, long-context modeling, and reasoning.
+  "20":
+    name: Yiyue Qian
+    url: https://yiyueqian.github.io/
+    affiliation: AWS Generative AI Innovation Center
+    overview: Founding applied scientist working on language model customization, evaluation, and AI agents.
+  "18":
+    name: Caihua Shan
+    url: https://sites.google.com/view/caihuashan/home
+    affiliation: Microsoft Research Asia
+    overview: Senior researcher studying graph learning and its applications.
+    works: [words-to-world, graph-patterns, revisiting-graph, pyroptosis, bfr-nn]
+  "21":
+    name: Robin Luo
+    url: https://www.luor.org/
+    affiliation: Northwestern University
+    overview: Computer science PhD candidate working on AI safety, efficient reasoning, and foundation models.
+    works: [efficient-reasoning-colm]
+
+works:
+  graft:
+    title: Latent Knowledge in LLMs and Data Selection for Continued Pretraining (GRAFT)
+    venue: Blog · 2026
+    url: /posts/2026/12/graft/
+  efficient-reasoning-colm:
+    title: The 2nd Workshop on Efficient Reasoning
+    venue: COLM 2026 Workshop
+    url: https://wdlctc.github.io/efficient-reasoning-2026/
+    roles:
+      "12": Panelist
+      "17": Co-organizer
+      "21": Co-organizer
+  onona:
+    title: "onóna: Twin Embeddings with Tied Unembeddings"
+    venue: arXiv 2026
+    url: https://arxiv.org/abs/2611.10556
+  words-to-world:
+    title: "Words to World: Benchmarking LLMs in Interactive Physical Environments"
+    venue: arXiv 2026
+    url: https://arxiv.org/abs/2610.15228
+  hallucinations:
+    title: "When Do Hallucinations Arise? A Graph Perspective on the Evolution of Path Reuse and Path Compression"
+    venue: ICML 2026
+    url: https://proceedings.mlr.press/v306/dai26k.html
+  beyond-static:
+    title: "Beyond Static Retrieval: Opportunities and Pitfalls of Iterative Retrieval in GraphRAG"
+    venue: EMNLP 2026
+    url: https://aclanthology.org/2026.emnlp-main.1897/
+  rag-fails:
+    title: "Why Retrieval-Augmented Generation Fails: A Graph Perspective"
+    venue: KDD 2026
+    url: https://doi.org/10.1145/3770855.3818101
+  graphghost:
+    title: "GraphGhost: Tracing Structures Behind Large Language Models"
+    venue: arXiv 2025
+    url: https://arxiv.org/abs/2510.08613
+  sequence-to-structure:
+    title: "From Sequence to Structure: Uncovering Substructure Reasoning in Transformers"
+    venue: NeurIPS 2025
+    url: https://proceedings.neurips.cc/paper_files/paper/2025/hash/6def705c0557104daf581c19b9e2e5e3-Abstract-Conference.html
+  circuit-tracing:
+    title: Uncovering Graph Reasoning in Decoder-only Transformers with Circuit Tracing
+    venue: NeurIPS 2025 Efficient Reasoning Workshop
+    url: https://openreview.net/forum?id=tOaWlnToof
+  guided-structural:
+    title: "Guided Structural Inference: Leveraging Priors with Soft Gating Mechanisms"
+    venue: ICML 2025
+    url: https://proceedings.mlr.press/v267/wang25w.html
+  graph-patterns:
+    title: "How Do Large Language Models Understand Graph Patterns? A Benchmark for Graph Pattern Comprehension"
+    venue: ICLR 2025
+    url: https://proceedings.iclr.cc/paper_files/paper/2025/hash/9316da9c25ab559ba678f2fe52217a64-Abstract-Conference.html
+  revisiting-graph:
+    title: "Revisiting the Graph Reasoning Ability of Large Language Models: Case Studies in Translation, Connectivity and Shortest Path"
+    venue: arXiv 2024
+    url: https://arxiv.org/abs/2408.09529
+  pyroptosis:
+    title: AI-powered omics-based drug pair discovery for pyroptosis therapy targeting triple-negative breast cancer
+    venue: Nature Communications 2024
+    url: https://www.nature.com/articles/s41467-024-51980-9
+    roles:
+      "18": Co-first author
+  bfr-nn:
+    title: Biological Factor Regulatory Neural Network
+    venue: arXiv 2023
+    url: https://arxiv.org/abs/2304.04982

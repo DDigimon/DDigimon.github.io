@@ -1,0 +1,39 @@
+<aside class="pigeon-plaza__profiles" aria-label="Pigeon profiles">
+  <div class="pigeon-plaza__profile" data-plaza-intro>
+    <h2>Meet the flock</h2>
+    <p class="pigeon-plaza__intro-hover">Hover over a pigeon to meet its researcher. Click to visit their page.</p>
+    <p class="pigeon-plaza__intro-touch">Tap a pigeon to see its profile.</p>
+  </div>
+
+  {% for entry in site.data.pigeon_plaza.members %}
+    {% assign bird_id = entry[0] %}
+    {% assign member = entry[1] %}
+    {% assign destination = member.url %}
+    {% if destination == '/' %}{% assign destination = '/' | relative_url %}{% endif %}
+    <article class="pigeon-plaza__profile" id="plaza-profile-{{ bird_id }}" aria-labelledby="plaza-name-{{ bird_id }}" hidden>
+      <h2 id="plaza-name-{{ bird_id }}">{{ member.name | escape }}</h2>
+      {% if member.affiliation %}<p class="pigeon-plaza__affiliation">{{ member.affiliation | escape }}</p>{% endif %}
+      <p>{{ member.overview | escape }}</p>
+      <a class="pigeon-plaza__profile-link" href="{{ destination | escape }}" target="_blank" rel="noopener noreferrer">
+        {{ member.page_kind | default: 'Homepage' | escape }} <span aria-hidden="true">↗</span>
+      </a>
+      {% if member.works.size > 0 %}
+        <div class="pigeon-plaza__works">
+          <ul>
+            {% for work_id in member.works %}
+              {% assign work = site.data.pigeon_plaza.works[work_id] %}
+              {% assign work_url = work.url %}
+              {% assign work_prefix = work_url | slice: 0, 1 %}
+              {% if work_prefix == '/' %}{% assign work_url = work_url | relative_url %}{% endif %}
+              {% assign role = work.roles[bird_id] %}
+              <li>
+                <a href="{{ work_url | escape }}" target="_blank" rel="noopener noreferrer">{{ work.title | escape }}</a>
+                <span>{{ work.venue | escape }}{% if role %} · {{ role | escape }}{% endif %}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </article>
+  {% endfor %}
+</aside>

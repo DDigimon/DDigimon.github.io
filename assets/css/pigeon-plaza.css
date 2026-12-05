@@ -1,0 +1,312 @@
+.pigeon-plaza {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  color: #413326;
+  background: #f5eee1;
+  font-family: system-ui, sans-serif;
+}
+
+.pigeon-plaza__main {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(28rem, 1fr);
+  gap: 1.5rem;
+  max-width: 95rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.pigeon-plaza__header {
+  display: grid;
+  gap: .8rem;
+}
+
+.pigeon-plaza__home {
+  justify-self: start;
+  color: #6b5644;
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pigeon-plaza__home span {
+  margin-right: .3rem;
+}
+
+.pigeon-plaza__home:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.pigeon-plaza__header h1 {
+  margin: 0;
+  font: 500 clamp(2.4rem, 6.8vw, 5.5rem) / .98 Georgia, serif;
+  letter-spacing: -.055em;
+}
+
+.pigeon-plaza__title-zh {
+  display: inline-block;
+  margin-inline-start: .3em;
+  font: 500 .54em / 1.35 system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.pigeon-plaza :focus-visible {
+  outline: 2px solid #754b32;
+  outline-offset: 4px;
+}
+
+.pigeon-plaza__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(16rem, 25vw, 23rem);
+  gap: clamp(1rem, 2.2vw, 1.85rem);
+}
+
+.pigeon-plaza__ground {
+  --bird-width: clamp(69px, 8.7vw, 132px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid #d5c2a5;
+  border-radius: clamp(1.2rem, 3vw, 2rem);
+  background:
+    radial-gradient(ellipse at 26% 27%, #f6ecd9 1%, transparent 54%),
+    radial-gradient(ellipse at 70% 63%, #eddfc7, transparent 59%),
+    #e7d6b9;
+}
+
+.pigeon-plaza__scenery {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pigeon-plaza__tuft,
+.pigeon-plaza__stones {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+
+.pigeon-plaza__tuft {
+  width: 4px;
+  height: 10px;
+  border-left: 2px solid #8f9565;
+  border-radius: 80% 0 0;
+  opacity: .6;
+  transform: rotate(var(--tilt));
+}
+
+.pigeon-plaza__tuft::before,
+.pigeon-plaza__tuft::after {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid #8f9565;
+  border-radius: 85% 0 0;
+}
+
+.pigeon-plaza__tuft::before {
+  left: -8px;
+  transform: scaleX(-1) rotate(8deg);
+}
+
+.pigeon-plaza__tuft::after {
+  left: 1px;
+  transform: rotate(14deg);
+}
+
+.pigeon-plaza__stones {
+  width: 6px;
+  height: 3px;
+  border-radius: 50%;
+  color: #aa906c;
+  background: currentColor;
+  box-shadow: 8px 3px 0 -0.4px currentColor;
+  opacity: .42;
+  transform: rotate(-9deg);
+}
+
+.pigeon-plaza__bird {
+  position: absolute;
+  top: var(--rest-y);
+  left: var(--rest-x);
+  width: var(--bird-width);
+  aspect-ratio: 155 / 123;
+  transform: translate(-50%, -89%);
+  pointer-events: none;
+}
+
+[data-plaza-active] .pigeon-plaza__bird {
+  top: 0;
+  left: 0;
+  transform:
+    translate3d(var(--bird-x), var(--bird-y), 0)
+    translate(-50%, -89%);
+}
+
+.pigeon-plaza__bird::before {
+  content: "";
+  position: absolute;
+  left: 17%;
+  bottom: 9%;
+  width: 62%;
+  height: 8%;
+  border-radius: 50%;
+  background: #80684b;
+  opacity: .14;
+}
+
+.pigeon-plaza__sprite {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: .75rem;
+  pointer-events: auto;
+  transform: translateY(var(--bird-lift, 0px));
+}
+
+.pigeon-plaza__sprite svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: scaleX(var(--bird-facing, 1));
+}
+
+.pigeon-plaza__bird-name {
+  display: none;
+  position: absolute;
+  top: -.45rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .22rem .45rem;
+  border: 1px solid #cfbba0;
+  border-radius: .4rem;
+  color: #413326;
+  background: #fbf6ea;
+  font-size: .72rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pigeon-plaza__sprite:hover .pigeon-plaza__bird-name,
+.pigeon-plaza__sprite:focus-visible .pigeon-plaza__bird-name {
+  display: block;
+}
+
+.pigeon-plaza__profiles {
+  min-width: 0;
+  align-self: start;
+}
+
+.pigeon-plaza__profile {
+  padding: clamp(1.05rem, 2.1vw, 1.6rem);
+  border: 1px solid #d5c2a5;
+  border-radius: 1.15rem;
+  background: #fbf6ea;
+}
+
+.pigeon-plaza__profile h2 {
+  margin: 0;
+  font: 500 clamp(1.55rem, 2.6vw, 2.35rem) / 1.05 Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.pigeon-plaza__profile p {
+  margin: .7rem 0 0;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
+.pigeon-plaza__profile .pigeon-plaza__affiliation {
+  color: #6d5945;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.pigeon-plaza__profile .pigeon-plaza__intro-touch {
+  display: none;
+}
+
+.pigeon-plaza__profile-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #714c30;
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+.pigeon-plaza__works {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #decdb2;
+}
+
+.pigeon-plaza__works ul {
+  display: grid;
+  gap: .85rem;
+  max-height: min(43vh, 25rem);
+  overflow: auto;
+  scrollbar-color: #ae9473 transparent;
+  margin: 0 -.5rem;
+  padding: .3rem .5rem .4rem;
+  list-style: none;
+}
+
+.pigeon-plaza__works a {
+  color: inherit;
+  font-size: .875rem;
+  line-height: 1.4;
+  text-decoration-color: #af9271;
+  text-underline-offset: .16em;
+}
+
+.pigeon-plaza__works a:hover,
+.pigeon-plaza__profile-link:hover {
+  color: #8b5834;
+}
+
+.pigeon-plaza__works li span {
+  display: block;
+  margin-top: .2rem;
+  color: #77624e;
+  font-size: .74rem;
+}
+
+@media (hover: none) {
+  .pigeon-plaza__profile .pigeon-plaza__intro-hover {
+    display: none;
+  }
+
+  .pigeon-plaza__profile .pigeon-plaza__intro-touch {
+    display: block;
+  }
+}
+
+@media (max-width: 840px) {
+  .pigeon-plaza__main {
+    grid-template-rows: auto 1fr;
+    gap: 1.1rem;
+  }
+
+  .pigeon-plaza__layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(clamp(24rem, 62svh, 37rem), 1fr) auto;
+  }
+
+  .pigeon-plaza__works ul {
+    max-height: none;
+  }
+}

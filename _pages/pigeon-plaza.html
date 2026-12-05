@@ -1,0 +1,44 @@
+---
+layout: null
+title: Pigeon Plaza(好鸽们广场)
+excerpt: A little plaza for thirteen wandering pigeons.
+permalink: /pigeon-plaza/
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5eee1">
+    {% include seo.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/pigeon-plaza.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/pigeon-plaza.js' | relative_url }}"></script>
+  </head>
+  <body class="pigeon-plaza">
+    <main class="pigeon-plaza__main">
+      <header class="pigeon-plaza__header">
+        <a class="pigeon-plaza__home" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> Back to homepage</a>
+        <h1>Pigeon Plaza<span class="pigeon-plaza__title-zh" lang="zh-Hans">(好鸽们广场)</span></h1>
+      </header>
+
+      <div class="pigeon-plaza__layout">
+        <section class="pigeon-plaza__ground" data-plaza-ground aria-label="Pigeons">
+          <div class="pigeon-plaza__scenery" aria-hidden="true">
+            <span class="pigeon-plaza__tuft" style="--x: 7%; --y: 14%; --tilt: -12deg"></span>
+            <span class="pigeon-plaza__tuft" style="--x: 83%; --y: 13%; --tilt: 8deg"></span>
+            <span class="pigeon-plaza__tuft" style="--x: 91%; --y: 67%; --tilt: 17deg"></span>
+            <span class="pigeon-plaza__tuft" style="--x: 13%; --y: 86%; --tilt: -4deg"></span>
+            <span class="pigeon-plaza__tuft" style="--x: 61%; --y: 92%; --tilt: 6deg"></span>
+            <span class="pigeon-plaza__stones" style="--x: 32%; --y: 14%"></span>
+            <span class="pigeon-plaza__stones" style="--x: 8%; --y: 58%"></span>
+            <span class="pigeon-plaza__stones" style="--x: 75%; --y: 49%"></span>
+            <span class="pigeon-plaza__stones" style="--x: 83%; --y: 88%"></span>
+            <span class="pigeon-plaza__stones" style="--x: 40%; --y: 76%"></span>
+          </div>
+          {% include pigeon-plaza-flock.html %}
+        </section>
+        {% include pigeon-plaza-profiles.html %}
+      </div>
+    </main>
+  </body>
+</html>

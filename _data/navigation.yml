@@ -21,6 +21,9 @@ main:
     
   - title: "CV"
     url: /cv/
+
+  - title: "Pigeon Plaza"
+    url: /pigeon-plaza/
     
   # - title: "Guide"
   #   url: /markdown/
