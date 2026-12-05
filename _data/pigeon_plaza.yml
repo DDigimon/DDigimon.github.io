@@ -49,7 +49,6 @@ members:
     name: Fengze Liu
     url: "https://scholar.google.com/citations?hl=en&user=T3EjsaAAAAAJ"
     page_kind: Google Scholar
-    affiliation: TikTok
     overview: Research scientist working on language model pretraining, with a background in computer vision and medical imaging.
     works: [graft, words-to-world]
   "06":
