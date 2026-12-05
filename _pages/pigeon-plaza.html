@@ -11,7 +11,7 @@ permalink: /pigeon-plaza/
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5eee1">
     {% include seo.html %}
-    <link rel="stylesheet" href="{{ '/assets/css/pigeon-plaza.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/pigeon-plaza.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <script defer src="{{ '/assets/js/pigeon-plaza.js' | relative_url }}"></script>
   </head>
   <body class="pigeon-plaza">

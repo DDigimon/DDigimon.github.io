@@ -205,15 +205,24 @@
 }
 
 .pigeon-plaza__profiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   align-self: start;
 }
 
 .pigeon-plaza__profile {
+  grid-area: 1 / 1;
   padding: clamp(1.05rem, 2.1vw, 1.6rem);
   border: 1px solid #d5c2a5;
   border-radius: 1.15rem;
   background: #fbf6ea;
+}
+
+/* Keep every card in the same grid cell so the tallest one sets the height. */
+.pigeon-plaza__profile[hidden] {
+  display: block;
+  visibility: hidden;
 }
 
 .pigeon-plaza__profile h2 {
@@ -258,6 +267,7 @@
   display: grid;
   gap: .85rem;
   max-height: min(43vh, 25rem);
+  max-height: min(43svh, 25rem);
   overflow: auto;
   scrollbar-color: #ae9473 transparent;
   margin: 0 -.5rem;
@@ -304,9 +314,5 @@
   .pigeon-plaza__layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(clamp(24rem, 62svh, 37rem), 1fr) auto;
-  }
-
-  .pigeon-plaza__works ul {
-    max-height: none;
   }
 }
