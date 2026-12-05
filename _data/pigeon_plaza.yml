@@ -6,8 +6,8 @@ members:
     overview: PhD student at Michigan State University, working on data selection for LLM training
   "16":
     name: Ziwei Dong
-    url: https://scholar.google.com/scholar?q=author%3A%22Ziwei+Dong%22+%22prompt+compression%22
-    page_kind: Google Scholar search
+    url: "https://scholar.google.com/citations?user=uY7BwWIAAAAJ&hl=zh-CN&oi=ao"
+    page_kind: Google Scholar
     overview: Research includes human–computer interaction and prompt compression for language models.
   "07":
     name: Juanhui Li
