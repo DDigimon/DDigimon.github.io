@@ -16,8 +16,8 @@ members:
     overview: Senior Applied Scientist working on graph mining, link prediction, knowledge graphs, and language models.
   "10":
     name: Sisong Bei
-    url: https://scholar.google.com/scholar?q=author%3A%22Sisong+Bei%22
-    page_kind: Google Scholar search
+    url: "https://scholar.google.com/citations?user=KiDzYPQAAAAJ&hl=zh-CN&oi=ao"
+    page_kind: Google Scholar
     overview: Research includes language model context compression and evaluation of LLM agents in multi-turn tasks.
   "12":
     name: Kaitao Song
