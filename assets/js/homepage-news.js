@@ -7,7 +7,7 @@
     var items = Array.prototype.filter.call(content.children, function (item) {
       return item.tagName === "P";
     });
-    var visibleCount = Number(news.dataset.visibleItems) || 3;
+    var visibleCount = Number(news.dataset.visibleItems) || 5;
     var lastVisible = items[Math.min(visibleCount, items.length) - 1];
 
     if (!lastVisible) return;
@@ -23,7 +23,7 @@
       scrollbar.setAttribute("aria-valuenow", Math.round(progress * 100));
     }
 
-    // Measure complete entries so wrapping on smaller screens still shows three.
+    // Measure complete entries so wrapped text fits within the visible count.
     function updateHeight() {
       var height = lastVisible.getBoundingClientRect().bottom - content.getBoundingClientRect().top;
       news.style.maxHeight = Math.ceil(height) + "px";

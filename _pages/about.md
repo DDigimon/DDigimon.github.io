@@ -21,7 +21,7 @@ contact: daixinna[at]msu[dot]edu
 News
 ======
 <div class="homepage-news-panel">
-<div class="homepage-news" id="homepage-news" tabindex="0" role="region" aria-label="News" aria-describedby="news-scroll-hint" data-visible-items="3">
+<div class="homepage-news" id="homepage-news" tabindex="0" role="region" aria-label="News" aria-describedby="news-scroll-hint" data-visible-items="5">
 <div class="homepage-news__items" markdown="1">
 
 [Dec. 2026] Our bilingual blog post [Latent Knowledge in LLMs and Data Selection for Continued Pretraining (GRAFT)](/posts/2026/12/graft/) is online.
