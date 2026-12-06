@@ -1,6 +1,9 @@
 bibtex: |
   @misc{pigeonplaza2026battlerobots,
-    author = {{Pigeon Plaza}},
+    author = {Dai, Xinnan and Luo, Haozheng and Dong, Ziwei and Li, Juanhui
+              and Bei, Sisong and Song, Kaitao and Luo, Cheng and Guo, Kai
+              and Liu, Fengze and Wang, Aoran and Huang, Ching-Yuen
+              and Qian, Yiyue and Shan, Caihua},
     title  = {{Battle Robots}: Evaluating Agents through Robot Design and Simulated Combat},
     year   = {2026},
     month  = {December},
