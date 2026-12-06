@@ -237,6 +237,12 @@
   line-height: 1.55;
 }
 
+.pigeon-plaza__profile .pigeon-plaza__affiliation {
+  color: #6d5945;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
 .pigeon-plaza__profile .pigeon-plaza__intro-touch {
   display: none;
 }
