@@ -12,7 +12,6 @@
     {% if destination == '/' %}{% assign destination = '/' | relative_url %}{% endif %}
     <article class="pigeon-plaza__profile" id="plaza-profile-{{ bird_id }}" aria-labelledby="plaza-name-{{ bird_id }}" hidden>
       <h2 id="plaza-name-{{ bird_id }}">{{ member.name | escape }}</h2>
-      {% if member.affiliation %}<p class="pigeon-plaza__affiliation">{{ member.affiliation | escape }}</p>{% endif %}
       <p>{{ member.overview | escape }}</p>
       <a class="pigeon-plaza__profile-link" href="{{ destination | escape }}" target="_blank" rel="noopener noreferrer">
         {{ member.page_kind | default: 'Homepage' | escape }} <span aria-hidden="true">↗</span>
