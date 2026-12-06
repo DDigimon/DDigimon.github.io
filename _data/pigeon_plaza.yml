@@ -12,7 +12,6 @@ members:
   "07":
     name: Juanhui Li
     url: https://juanhui28.github.io/
-    affiliation: Microsoft
     overview: Senior Applied Scientist working on graph mining, link prediction, knowledge graphs, and language models.
   "10":
     name: Sisong Bei
@@ -23,13 +22,11 @@ members:
     name: Kaitao Song
     url: https://scholar.google.com/citations?user=LLk9dR8AAAAJ
     page_kind: Google Scholar
-    affiliation: Apple
     overview: Researcher working on natural language processing, large language models, and agents.
     works: [efficient-reasoning-colm, words-to-world]
   "17":
     name: Cheng Luo
     url: https://wdlctc.github.io/
-    affiliation: TikTok
     overview: Researcher working on efficient reasoning, long-context language models, and LLM training and inference.
     works: [graft, efficient-reasoning-colm, onona, words-to-world, hallucinations]
   "05":
@@ -73,12 +70,10 @@ members:
   "20":
     name: Yiyue Qian
     url: https://yiyueqian.github.io/
-    affiliation: AWS Generative AI Innovation Center
     overview: Founding applied scientist at GenAIIC CMO （Model Customization）team working on language model customization, evaluation, and AI agents.
   "18":
     name: Caihua Shan
     url: https://sites.google.com/view/caihuashan/home
-    affiliation: Microsoft Research Asia
     overview: Senior researcher studying graph learning and its applications.
     works: [words-to-world, graph-patterns, revisiting-graph, pyroptosis, bfr-nn]
   "21":
