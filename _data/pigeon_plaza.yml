@@ -60,7 +60,16 @@ members:
     name: Ching-Yuen Huang
     url: https://luckfort.github.io/
     affiliation: Rutgers University
-    overview: Computer science PhD student researching efficient foundation models, Transformer internals, long-context modeling, and reasoning.
+    overview: Computer science PhD student researching efficient foundation models, Transformer internals, long-context modeling, reasoning, and quantization, as well as efficient diffusion Transformers (3D).
+    sections:
+      - heading: SELECTED PAPERS
+        items:
+          - title: Attention Sinks and Outliers in Attention Residuals
+            detail: NeurIPS 2026
+            url: https://arxiv.org/abs/2605.17887
+          - title: "Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents"
+            detail: ICLR 2025
+            url: https://proceedings.iclr.cc/paper_files/paper/2025/hash/5750f91d8fb9d5c02bd8ad2c3b44456b-Abstract-Conference.html
   "20":
     name: Yiyue Qian
     url: https://yiyueqian.github.io/
