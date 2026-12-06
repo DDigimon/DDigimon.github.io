@@ -345,6 +345,20 @@
   overflow-wrap: anywhere;
 }
 
+.page__content .br-bibtex {
+  width: fit-content;
+  max-width: 100%;
+  margin-block: .4rem 1rem;
+  font-size: .72rem;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.blog-post .page__content .br-bibtex code {
+  white-space: pre-wrap;
+}
+
 .page__content .br-technical-heading {
   padding-top: .75rem;
 }

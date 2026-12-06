@@ -824,6 +824,9 @@ D_{\mathrm{grip}}=k_F\min(F_{\mathrm{actual}},F_{\mathrm{limit}})\Delta t.
 </tr>
 </tbody>
 </table></div>
+<h2 id="citation">How to cite</h2>
+{% include battle-robot-citation.html %}
+
 <h2 class="unnumbered" id="bibliography">References</h2>
 <div class="references csl-bib-body hanging-indent" id="refs" role="list">
 <div class="csl-entry" id="ref-battlebots2022rules" role="listitem">

@@ -1,0 +1,8 @@
+bibtex: |
+  @misc{pigeonplaza2026battlerobots,
+    author = {{Pigeon Plaza}},
+    title  = {{Battle Robots}: Evaluating Agents through Robot Design and Simulated Combat},
+    year   = {2026},
+    month  = {December},
+    url    = {https://ddigimon.github.io/posts/2026/12/battle-robot/}
+  }
