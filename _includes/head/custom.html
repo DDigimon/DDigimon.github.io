@@ -27,6 +27,9 @@
   <link rel="stylesheet" href="{{ '/assets/css/graft-article.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="alternate" hreflang="{{ page.translation_lang }}" href="{{ page.translation_url | absolute_url }}">
 {% endif %}
+{% if page.battle_robot_article %}
+  <link rel="stylesheet" href="{{ '/assets/css/battle-robot-article.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% endif %}
 {% if page.cv_pdf %}<link rel="stylesheet" href="{{ '/assets/css/cv.css' | relative_url }}">{% endif %}
 
 <script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script>
