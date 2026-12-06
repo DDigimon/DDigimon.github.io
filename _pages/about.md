@@ -24,6 +24,8 @@ News
 <div class="homepage-news" id="homepage-news" tabindex="0" role="region" aria-label="News" aria-describedby="news-scroll-hint" data-visible-items="5">
 <div class="homepage-news__items" markdown="1">
 
+[Dec. 2026] Our blog post [Battle Robots: Evaluating Agents through Robot Design and Simulated Combat](/posts/2026/12/battle-robot/) is online.
+
 [Dec. 2026] Our bilingual blog post [Latent Knowledge in LLMs and Data Selection for Continued Pretraining (GRAFT)](/posts/2026/12/graft/) is online.
 
 [Nov. 2026] Our paper [onóna: Twin Embeddings with Tied Unembeddings](https://arxiv.org/abs/2611.10556) is online.
