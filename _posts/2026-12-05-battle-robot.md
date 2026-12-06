@@ -9,7 +9,7 @@ header:
   og_image: /assets/images/battle-robot/battle_robots_overview.webp
 ---
 
-<p class="br-kicker"><a href="{{ '/pigeon-plaza/' | relative_url }}">Pigeon Plaza</a> · Research project</p>
+<p class="br-kicker">Author: <a href="{{ '/pigeon-plaza/' | relative_url }}">Pigeon Plaza</a> · Research project</p>
 
 <p class="br-lead">Can an AI agent build a robot and then use it effectively against an opponent that fights back? Battle Robots brings those two tasks into the same physics-based game. Agents assemble machines from individual components, test candidate designs, publish one fixed revision, and take it into a Unity arena.</p>
 
